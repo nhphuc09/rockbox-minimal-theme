@@ -1,0 +1,74 @@
+# minimal-dark: minimal base skin (menus, browser, settings) - Rockbox, iPod Video / Classic (320x240)
+%wd
+%X(m_backdrop.bmp)
+%Fl(2,30-JakartaSans-Light.fnt)
+%Fl(3,18-JakartaSans-SemiBold.fnt)
+%Fl(4,15-JakartaSans.fnt)
+%Fl(5,12-JakartaSans-Medium.fnt)
+%xl(K,m_track.bmp,0,0)
+%xl(P,m_play.bmp,0,0,2)
+%xl(L,s_lock.bmp,0,0,2)
+%xl(Z,s_bolt.bmp,0,0,2)
+%xl(T,s_batt.bmp,0,0)
+%xl(O,b_empty.bmp,0,0)
+%xl(U,u_text.bmp,0,0)
+# %cs: 10 quick screen, 11 pitch, 21 USB
+%?if(%cs,=,21)<%Vd(u)%VI(usb)|%?if(%cs,=,10)<%Vd(q)%VI(full)|%?if(%cs,=,11)<%Vd(q)%VI(full)|%VI(list)%?mp<|%Vd(m)>%Vd(h)>>>
+%?if(%cs,=,21)<|%Vd(s)%?bc<%Vd(g)|%?if(%bl,<,21)<%Vd(r)|%Vd(w)>>>
+
+%Vi(list,20,50,280,140,-)
+
+%Vi(full,20,50,280,186,-)
+
+# USB: Rockbox draws its logo in the UI viewport, so shrink it to one invisible pixel
+%Vi(usb,0,0,1,1,-)%Vf(0E0E0E)%Vb(0E0E0E)
+
+# status corner: lock, time, bolt, battery
+%Vl(s,198,15,10,13,-)
+%?mh<%xd(Lb)|%xd(La)>
+
+%Vl(s,210,13,46,16,5)
+%Vf(ECECE8)
+%ar%?cc<%cH:%cM|>
+
+%Vl(s,262,15,8,13,-)
+%?bc<%xd(Zb)|%xd(Za)>
+
+%Vl(s,274,16,26,12,-)
+%xd(T)
+
+%Vl(w,276,18,20,8,-)
+%bl(0,0,20,8,b_fill.bmp,backdrop,O)
+
+%Vl(g,276,18,20,8,-)
+%bl(0,0,20,8,b_fill.bmp,backdrop,O)
+
+%Vl(r,276,18,20,8,-)
+%bl(0,0,20,8,b_low.bmp,backdrop,O)
+
+%Vl(h,20,12,170,24,3)
+%Vf(ECECE8)
+%s%?if(%Lt,=,Rockbox)<Home|%?Lt<%Lt|Home>>
+
+%Vl(q,20,12,170,24,3)
+%Vf(ECECE8)
+%?if(%cs,=,10)<Quick settings|Pitch>
+
+# mini player: a hairline that fills, one line of text, a small play glyph
+%Vl(m,20,197,280,3,-)
+%pb(0,0,280,3,m_fill.bmp,backdrop,K)
+
+%Vl(m,20,205,254,20,4)
+%Vf(ECECE8)
+%s%?it<%it|%fn>
+
+%Vl(m,20,223,254,16,5)
+%Vf(80807C)
+%s%?ia<%ia|%?iA<%iA|>>
+
+%Vl(m,282,209,18,18,-)
+%?mp<%xd(Pa)|%xd(Pb)|%xd(Pa)|%xd(Pa)|%xd(Pa)>
+
+# USB screen: all of it is one image, because Rockbox closes the font files while USB is connected
+%Vl(u,0,0,320,240,-)
+%xd(U)

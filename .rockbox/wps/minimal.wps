@@ -1,0 +1,70 @@
+# minimal: minimal Now Playing - Rockbox, iPod Video / Classic (320x240)
+%wd
+%X(backdrop.bmp)
+%Fl(2,30-JakartaSans-Light.fnt)
+%Fl(3,18-JakartaSans-SemiBold.fnt)
+%Fl(4,15-JakartaSans.fnt)
+%Fl(5,12-JakartaSans-Medium.fnt)
+%xl(N,noart.bmp,0,0)
+%xl(B,pb_bg.bmp,0,0)
+%xl(S,shuffle.bmp,20,9,2)
+%xl(V,prev.bmp,112,8)
+%xl(P,play.bmp,150,6,2)
+%xl(X,next.bmp,192,8)
+%xl(R,repeat.bmp,280,9,3)
+%xl(G,vol_bg.bmp,0,0)
+%Cl(0,0,112,112,c,c)
+%?mv<%Vd(v)|%Vd(c)>
+%?pE(15)<%Vd(q)|%Vd(a)>
+
+%V(20,8,140,16,5)
+%Vf(8C8A84)
+NOW PLAYING
+
+%V(160,8,140,16,5)
+%Vf(8C8A84)
+%ar%pp / %pe
+
+%V(20,34,112,112,-)
+%?C<%Cd|%xd(N)>
+
+%V(148,36,152,24,3)
+%Vf(141414)
+%s%?it<%it|%fn>
+
+%V(148,62,152,20,4)
+%Vf(141414)
+%s%?ia<%ia|%?iA<%iA|Unknown artist>>
+
+%Vl(a,148,84,152,20,4)
+%Vf(8C8A84)
+%s%?id<%id|>
+
+%Vl(q,148,84,152,20,4)
+%Vf(8C8A84)
+%sNext: %?It<%It|%Fn>
+
+%V(20,166,280,3,-)
+%pb(0,0,280,3,pb_fill.bmp,backdrop,B)
+
+%V(20,174,280,16,5)
+%Vf(8C8A84)
+%al%pc%ar%pt
+
+%Vl(c,0,196,320,44,-)
+%?ps<%xd(Sb)|%xd(Sa)>
+%xd(V)
+%?mp<%xd(Pa)|%xd(Pb)|%xd(Pa)|%xd(Pa)|%xd(Pa)>
+%xd(X)
+%?mm<%xd(Ra)|%xd(Rb)|%xd(Rc)|%xd(Rb)|%xd(Rb)>
+
+%Vl(v,20,207,64,16,5)
+%Vf(8C8A84)
+VOLUME
+
+%Vl(v,90,213,150,3,-)
+%pv(0,0,150,3,vol_fill.bmp,backdrop,G)
+
+%Vl(v,236,207,64,16,5)
+%Vf(141414)
+%ar%pv dB
